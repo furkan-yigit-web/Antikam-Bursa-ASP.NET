@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/SaticiDashboard.css" rel="stylesheet" />
+    <link href="~/Content/PagedList.css" rel="stylesheet" />
+</head>
+<body>
+    @Html.AntiForgeryToken()
+    <div class="sayfa">
+        <header>
+            <a href="@Url.Action("Index","Home")">
+                <div class="logo">
+                    Antikam Bursa
+                </div>
+            </a>
+            <div class="header_orta">
+                <form class="arama" method="get" action="@Url.Action("alisveris", "Urun")">
+                    <input type="text" name="arama" placeholder="Özenle seçilmiş antika ve vintage hazineleri keşfedin.">
+                    <img src="~/Content/search.svg" alt="Ara">
+                </form>
+            </div>
+            <div class="header_sag">
+
+                <div class="header_buton">
+                    <a href="@Url.Action("Hesabim","Kullanici")">
+                        <div class="satici_avatar"><img src="~/Content/user-round.svg" /></div>
+                        <span>
+                            @(Session["KullaniciAdSoyad"]?.ToString() ?? Session["KullaniciKadi"]?.ToString() ?? "Misafir")
+                        </span>
+                    </a>
+                </div>
+                <div class="header_buton">
+                    <a href="@Url.Action("Sepetim","Sepet")"><img src="~/Content/shopping-basket.svg" alt="">Sepetim</a>
+                </div>
+                <div class="header_buton" style="max-width:12rem">
+                    <a href="@Url.Action("logout","Home")">
+                        <img src="~/Content/log-out.svg" alt="">
+                    </a>
+                </div>
+
+            </div>
+        </header>
+        <div class="menubar">
+            <div class="menubox dropdown">
+                <span>Dönemler ▾</span>
+                <div class="dropdown_menu">
+                    <a href="@Url.Action("alisveris", "Urun", new { Donem1 = true })">
+                        Antika
+                    </a>
+                    <a href="@Url.Action("alisveris", "Urun", new { Donem2 = true })">
+                        Vintage
+                    </a>
+                    <a href="@Url.Action("alisveris", "Urun", new { Donem3 = true })">
+                        Retro
+                    </a>
+                    <a href="@Url.Action("alisveris", "Urun", new { Donem4 = true })">
+                        Modern
+                    </a>
+                </div>
+            </div>
+            <div class="menubox dropdown">
+                <span>Kategoriler ▾</span>
+                <div class="dropdown_menu">
+                    <div class="dropdown_menu">
+                        <a href="@Url.Action("alisveris", "Urun", new { KategoriId = 1 })">
+                            Giyim
+                        </a>
+                        <a href="@Url.Action("alisveris", "Urun", new { KategoriId = 2 })">
+                            Aksesuar
+                        </a>
+                        <a href="@Url.Action("alisveris", "Urun", new { KategoriId = 3 })">
+                            Elektronik
+                        </a>
+                        <a href="@Url.Action("alisveris", "Urun", new { KategoriId = 4 })">
+                            Hobi Oyuncak
+                        </a>
+                        <a href="@Url.Action("alisveris", "Urun", new { KategoriId = 5 })">
+                            Dekorasyon
+                        </a>
+                        <a href="@Url.Action("alisveris", "Urun", new { KategoriId = 6 })">
+                            Mobilya
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            <a href="@Url.Action("Hakkimizda", "Home")" class="menubox">
+                Hakkımızda
+            </a>
+            @if (Session["Kullanici"] == null)
+            {
+                <a href="@Url.Action("login", "Kullanici")" class="menubox">
+                    Kullanıcı Girişi
+                </a>
+            }
+            <a href="@Url.Action("login", "Satici")" class="menubox">
+                Satıcı Girişi
+            </a>
+        </div>
+        <main>
+            <div class="ust_satir">
+                <div class="panel_baslik">
+                    <h1>@Session["KullaniciAdSoyad"]</h1>
+                </div>
+                <div class="alt_baslik_kutu">
+                    <h2>@ViewBag.Title</h2>
+                </div>
+            </div>
+
+            <div class="ana_alan">
+
+                <nav class="baglanti_listesi">
+                    <a href="@Url.Action("Hesabim","Kullanici")">
+                        <span class="ikon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 4-6 8-6s8 2 8 6" /></svg>
+                        </span>
+                        Hesabım
+                    </a>
+                    <a href="@Url.Action("Siparislerim","Siparis")">
+                        <span class="ikon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                        </span>
+                        Siparişlerim
+                    </a>
+                    <a href="@Url.Action("Favorilerim","Favori")">
+                        <span class="ikon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" />
+                            </svg>
+                        </span>
+                        Favorilerim
+                    </a>
+                    <a href="@Url.Action("sifremi_degistir","Kullanici")">
+                        <span class="ikon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                            </svg>
+                        </span>
+                        Şifremi Değiştir
+                    </a>
+
+                    <a href="#" onclick="confirmDelete('@Url.Action("Delete", "Kullanici", new { id = Session["Kullanici"] })', '@Session["KullaniciKadi"].ToString()', {'Ad Soyad': '@Session["KullaniciAdSoyad"].ToString()'}); return false;">
+                            <span class="ikon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </span>
+                            Hesabımı Sil
+                        </a>
+                        <a href="@Url.Action("logout","Home")">
+                            <span class="ikon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>
+                            </span>
+                            Çıkış Yap
+                        </a>
+</nav>
+
+                <div class="icerik_kutu">
+                    @* Burası sayfa içeriği kısmı *@
+                    @RenderBody()
+                </div>
+
+            </div>
+
+        </main>
+        <footer>
+            <div class="footer_kutular">
+                <div class="footer_kutu">
+                    <h4>Hakkımızda</h4>
+                    <hr>
+                    <ul>
+                        <li><p>&copy; @DateTime.Now.Year - Antikam Bursa</p></li>
+                    </ul>
+                </div>
+                <div class="footer_kutu">
+                    <h4></h4>
+                    <hr>
+                    <ul>
+                    </ul>
+                </div>
+                <div class="footer_kutu">
+                    <h4></h4>
+                    <hr>
+                    <ul>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")
+        @RenderSection("scripts", required: false)
+    </div>
+    <div class="modal_overlay" id="popupModal">
+        <div class="modal_kutu">
+            <div class="modal_header">
+                <h5 id="modalBaslik">SEPETİNİZ</h5>
+                <button type="button" class="modal_kapat" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal_body" id="modalBody">
+                <iframe id="popupFrame" class="modal_iframe"></iframe>
+            </div>
+        </div>
+    </div>
+    <div id="toastAlani"></div>
+    <script>
+        function openModal(url, baslik = "") {
+            document.getElementById("modalBaslik").textContent = baslik;
+            document.getElementById("modalBody").innerHTML = `<iframe id="popupFrame" class="modal_iframe" src="${url}"></iframe>`;
+            document.getElementById("popupModal").classList.add("acik");
+        }
+
+        function confirmDelete(url, ad = "", detaylar = {}) {
+            document.getElementById("modalBaslik").textContent = "SİLME ONAYI";
+
+            let detaySatirlari = "";
+            for (const etiket in detaylar) {
+                detaySatirlari += `<p style="margin:0.3rem 0;"><b>${etiket}:</b> ${detaylar[etiket]}</p>`;
+            }
+
+            document.getElementById("modalBody").innerHTML = `
+            <div style="padding:1.5rem; text-align:center;">
+                <p>Aşağıdaki kaydı silmek istediğinize emin misiniz?</p>
+                <div style="background-color:#F0F0D0; border-radius:0.5rem; padding:1rem; margin:1rem 0; text-align:left;">
+                    <p style="margin:0.3rem 0;"><b>Ad:</b> ${ad}</p>
+                    ${detaySatirlari}
+                </div>
+                <div style="display:flex; gap:1rem; justify-content:center;">
+                    <button class="btn btn-red" onclick="doDelete('${url}')">Evet, Sil</button>
+                    <button class="btn btn-gray" onclick="closeModal()">Vazgeç</button>
+                </div>
+            </div>
+        `;
+            document.getElementById("popupModal").classList.add("acik");
+        }
+
+        function doDelete(url) {
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            const formData = new FormData();
+            formData.append("__RequestVerificationToken", token);
+
+            fetch(url, {
+                method: "POST",
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    closeModal();
+                    if (data.basarili) {
+                        showToast(data.mesaj, "basari");
+                        setTimeout(() => {
+                            if (data.yonlendir) {
+                                window.location.href = "/";
+                            } else {
+                                location.reload();
+                            }
+                        }, 1000);
+                    } else {
+                        showToast(data.mesaj, "hata");
+                    }
+                });
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById("popupModal");
+            overlay.classList.remove("acik");
+            setTimeout(() => {
+                document.getElementById("modalBody").innerHTML = "";
+            }, 250);
+        }
+
+        function showToast(mesaj, tip = "bilgi") {
+            const toastAlani = document.getElementById("toastAlani");
+
+            const toast = document.createElement("div");
+            toast.className = `toast ${tip}`;
+            toast.textContent = mesaj;
+
+            toastAlani.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add("goster");
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove("goster");
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    @{ var toastMesaj = TempData["toastMesaj"] as string ?? ViewBag.toastMesaj as string;
+        var toastTip = TempData["toastTip"] as string ?? ViewBag.toastTip as string; }
+    @if (!string.IsNullOrEmpty(toastMesaj))
+    {
+        <script>
+        showToast(@Html.Raw(Json.Encode(toastMesaj)),@Html.Raw(Json.Encode(toastTip)));
+        </script>
+    }
+</body>
+</html>

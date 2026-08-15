@@ -1,0 +1,154 @@
+﻿@model Antikam_Bursa.Models.Urun
+@using Antikam_Bursa.Models
+@{
+    ViewBag.Title = "Ürün Güncelle";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+@using (Html.BeginForm("Urun_guncelle", "Urun", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.UrunId)
+
+    <div class="form-horizontal">
+        <h4>Ürün bilgileri</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.Label("Ürün adı", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.UrunAdi, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.UrunAdi, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Dönem", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("DonemId", null, "Seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.DonemId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Kategori", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("KategoriId", null, "Seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.KategoriId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Materyal", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("MateryalId", null, "Seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MateryalId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Cinsiyet", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("U_Cinsiyet", null, "Seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.U_Cinsiyet, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Renk", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.U_Renk, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.U_Renk, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Fiyat", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.U_Fiyat, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.U_Fiyat, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Ürün açıklaması", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.U_Aciklama, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.U_Aciklama, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Stok adedi", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.U_Stok, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.U_Stok, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- ---- Mevcut Görseller ---- -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Mevcut Görseller</label>
+            <div class="col-md-10">
+                <div class="mevcut_gorsel_alani">
+                    @foreach (var resim in (List<Resimler>)ViewBag.MevcutResimler)
+                    {
+                        <div class="mevcut_gorsel_kutu">
+                            <label class="silme_carpi">
+                                <input type="checkbox" name="SilinecekResimler" value="@resim.ResimId" />
+                                <span>&times;</span>
+                            </label>
+
+                            <img src="@resim.ResimAdi" alt="Ürün görseli">
+
+                            <label class="kapak_secim">
+                                <input type="radio" name="KapakResimId" value="@resim.ResimId" @(resim.Kapakmi ? "checked" : "") />
+                                Kapak
+                            </label>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- Yeni Görsel Ekleme ---- -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Yeni Görsel Ekle</label>
+            <div class="col-md-10">
+                <div class="gorsel_yukleme_alani" onclick="document.getElementById('gorselInput').click()">
+                    <i class="ti ti-upload"></i>
+                    <p>Görsel eklemek için tıklayın</p>
+                    <input type="file" id="gorselInput" name="Gorseller" multiple accept="image/*" style="display:none" onchange="gorselleriGoster(this)">
+                </div>
+                <div id="onizlemeAlani" class="onizleme_alani"></div>
+            </div>
+            <label style="color:darkred">@ViewBag.HataMsj</label>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Güncelle" class="btn btn-green" />
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function gorselleriGoster(input) {
+        const alan = document.getElementById("onizlemeAlani");
+        alan.innerHTML = "";
+
+        Array.from(input.files).forEach((dosya) => {
+            const okuyucu = new FileReader();
+            okuyucu.onload = function (e) {
+                const kutu = document.createElement("div");
+                kutu.className = "onizleme_kutu";
+                kutu.innerHTML = `<img src="${e.target.result}">`;
+                alan.appendChild(kutu);
+            };
+            okuyucu.readAsDataURL(dosya);
+        });
+    }
+</script>

@@ -1,0 +1,61 @@
+﻿@model List<Antikam_Bursa.Models.SepetItem>
+
+@{
+    ViewBag.Title = "Sepetim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="sepet_baslik">
+    <h2>Sepetim</h2>
+    <span class="sepet_urun_sayisi">@Model.Count() ürün</span>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="sepet_bos">
+        <p>Sepetinizde henüz ürün yok.</p>
+        <a href="@Url.Action("alisveris", "Urun")" class="btn btn-purple">Alışverişe Başla</a>
+    </div>
+}
+else
+{
+<div class="sepet_liste">
+    @foreach (var item in Model)
+    {
+        var fiyatYazisi = item.BirimFiyat.ToString("N0") + " ₺"; 
+        <div class="sepet_satir">
+            <img src="@Url.Content(item.ResimYolu)" alt="@item.UrunAdi" />
+
+            <div class="sepet_urun_bilgi">
+                <h4>@item.UrunAdi</h4>
+                <span class="sepet_satici">Satıcı: @item.SaticiAdi</span>
+            </div>
+
+            <div class="sepet_adet">
+                <label>Adet</label>
+                <div class="sepet_adet_kontrol">
+                    <button type="button" class="sepet_adet_btn" onclick="adetDegistir(@item.UrunId, -1, this)">−</button>
+                    <span class="sepet_adet_deger" data-urunid="@item.UrunId">@item.Adet</span>
+                    <button type="button" class="sepet_adet_btn" onclick="adetDegistir(@item.UrunId, 1, this)">+</button>
+                </div>
+            </div>
+
+            <div class="sepet_fiyat" data-satirtoplam="@item.UrunId">
+                @((item.BirimFiyat * item.Adet).ToString("N0")) ₺
+            </div>
+
+            <button class="sepet_sil" onclick="confirmDelete('@Url.Action("SepettenSil", "Sepet", new { id = item.UrunId })', '@item.UrunAdi', { 'Fiyat': '@fiyatYazisi', 'Satıcı': '@item.SaticiAdi' })">
+                &times;
+            </button>
+        </div>
+    }
+</div>
+
+    <div class="sepet_ozet">
+        <div class="sepet_toplam_satiri">
+            <span>Toplam</span>
+            <span class="sepet_toplam_tutar" id="genelToplam">@Model.Sum(x => x.BirimFiyat * x.Adet).ToString("N0") ₺</span>
+        </div>
+        <a href="@Url.Action("SiparisOnay", "Siparis")" class="btn btn-green sepet_onayla_btn">Siparişi Tamamla</a>
+    </div>
+}

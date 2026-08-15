@@ -1,0 +1,150 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Siparis>
+@using PagedList;
+@using PagedList.Mvc;
+@using Antikam_Bursa.Models;
+@{
+    ViewBag.Title = "Tüm Siparişler";
+    Layout = "~/Views/Shared/_AdminPanel.cshtml";
+}
+
+<div class="siparis_sayfasi">
+    @using (Html.BeginForm("siparis_gor_adm", "Siparis", FormMethod.Get))
+    {
+    <div class="filtre_cubugu" style="margin-bottom: 1.5rem; width: auto; flex-direction: row; align-items: center;">
+        <div class="filtre_grup" style="border-bottom: none; padding-bottom: 0;">
+            <label>Duruma Göre Filtrele</label>
+            <select name="sipDurum" class="filtre_dropdown" onchange="this.form.submit()">
+                <option value="">Tümü</option>
+                <option value="Onay Bekliyor" selected="@(ViewBag.SeciliDurum == "Onay Bekliyor")">Onay Bekliyor</option>
+                <option value="Hazırlanıyor" selected="@(ViewBag.SeciliDurum == "Hazırlanıyor")">Hazırlanıyor</option>
+                <option value="Kargoda" selected="@(ViewBag.SeciliDurum == "Kargoda")">Kargoda</option>
+                <option value="Teslim Edildi" selected="@(ViewBag.SeciliDurum == "Teslim Edildi")">Teslim Edildi</option>
+                <option value="İptal Edildi" selected="@(ViewBag.SeciliDurum == "İptal Edildi")">İptal Edildi</option>
+            </select>
+        </div>
+        <div class="filtre_grup" style="border-bottom: none; padding-bottom: 0;">
+            <label>Zaman Aralığına Göre Filtrele</label>
+            <select name="zamanFiltre" class="filtre_dropdown" onchange="this.form.submit()">
+                <option value="">Tüm Zamanlar</option>
+                <option value="1" selected="@(ViewBag.SeciliZamanFiltre == 1)">Son 30 Gün</option>
+                <option value="2" selected="@(ViewBag.SeciliZamanFiltre == 2)">Son 3 Ay</option>
+                <option value="3" selected="@(ViewBag.SeciliZamanFiltre == 3)">Son 1 Yıl</option>
+            </select>
+        </div>
+        <div class="filtre_grup" style="border-bottom: none; padding-bottom: 0;">
+            <label>Satıcıya Göre Filtrele</label>
+            <select name="saticiId" class="filtre_dropdown" onchange="this.form.submit()">
+                <option value="">Tümü</option>
+                @foreach (var satici in (List<Satici>)ViewBag.SaticiListesi)
+                {
+                    <option value="@satici.SaticiId" selected="@(ViewBag.SeciliSaticiId == satici.SaticiId)">@satici.Satici_K_Adi</option>
+                }
+            </select>
+        </div>
+        <div class="filtre_grup" style="border-bottom: none; padding-bottom: 0;">
+            <a href="@Url.Action("Admin_sip_rapor","Siparis", new {
+                    id = ViewBag.SeciliSaticiId,
+                    sipDurum=ViewBag.SeciliDurum,
+                    zamanFiltre = ViewBag.SeciliZamanFiltre })"
+               class="btn btn-gold" target="_blank">
+                PDF İndir
+            </a>
+        </div>
+        <div class="filtre_grup" style="border-bottom: none; padding-bottom: 0; margin-left:auto;">
+            <label>Zaman/Sipariş Grafiği</label>
+            <a href="@Url.Action("Admin_aylik_sip_grafik","Siparis", new {
+                    id = ViewBag.SeciliSaticiId})"
+               class="btn btn-purple" target="_blank">
+                Grafiği İndir
+            </a>
+        </div>
+    </div>
+    }
+        @if (!Model.Any())
+        {
+            <div class="siparis_bos">
+                <p>Kayıtlı sipariş bulunmuyor.</p>
+            </div>
+        }
+        else
+        {
+            <div class="siparis_listesi">
+                @foreach (var siparis in Model)
+                {
+                    string durumClass;
+                    switch (siparis.SipDurumu) //css için
+                    {
+                        case "Onay Bekliyor": durumClass = "durum_onay_bekliyor"; break;
+                        case "Hazırlanıyor": durumClass = "durum_hazirlaniyor"; break;
+                        case "Kargoda": durumClass = "durum_kargoda"; break;
+                        case "Teslim Edildi": durumClass = "durum_teslim"; break;
+                        case "İptal Edildi": durumClass = "durum_iptal"; break;
+                        default: durumClass = "durum_bekliyor"; break;
+                    }
+
+                    var kapakResim = siparis.Urun.Resimler.FirstOrDefault(r => r.Kapakmi);
+                    var satirToplam = siparis.Adet * siparis.Urun.U_Fiyat;
+                    bool iptalEdilebilir = siparis.SipDurumu != "Teslim Edildi" && siparis.SipDurumu != "İptal Edildi";
+
+                    <div class="siparis_karti">
+                        <div class="siparis_ust">
+                            <div>
+                                <span class="siparis_no">Sipariş #@siparis.SipId</span>
+                                <span class="siparis_tarih">@siparis.SipTarih.ToString("dd.MM.yyyy")</span>
+                            </div>
+                            <span class="siparis_durum @durumClass">@siparis.SipDurumu</span>
+                        </div>
+
+                        <div class="siparis_urunler">
+                            <div class="siparis_urun_satir">
+                                <div class="siparis_urun_resim">
+                                    @if (kapakResim != null)
+                                    {
+                                        <img src="@Url.Content(kapakResim.ResimAdi)" alt="@siparis.Urun.UrunAdi" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/Content/images/urun_resimleri/no_image.jpg" />
+                                    }
+                                </div>
+                                <div class="siparis_urun_bilgi">
+                                    <span class="siparis_urun_adi">@siparis.Urun.UrunAdi</span>
+                                    <span class="siparis_urun_adet">@siparis.Adet adet × @siparis.Urun.U_Fiyat.ToString("N0") ₺</span>
+                                    <span class="siparis_urun_satici">Alıcı: @siparis.Kullanici.K_AdSoyad</span>
+                                    <span class="siparis_urun_satici">Satıcı: @siparis.Satici.Satici_K_Adi</span>
+                                </div>
+                                <div class="siparis_urun_toplam">
+                                    @satirToplam.ToString("N0") ₺
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="siparis_alt">
+                            <span>Toplam</span>
+                            <span class="siparis_genel_toplam">@satirToplam.ToString("N0") ₺</span>
+                        </div>
+
+                        @if (iptalEdilebilir)
+                        {
+                            <div class="siparis_onay_butonlari">
+                                <button type="button" class="btn btn-red"
+                                        onclick="confirmDelete('@Url.Action("SiparisIptal", "Siparis", new { siparisId = siparis.SipId })', 'Sipariş #@siparis.SipId', { 'Ürün': '@siparis.Urun.UrunAdi', 'Satıcı': '@siparis.Satici.Satici_K_Adi', 'Alıcı': '@siparis.Kullanici.K_AdSoyad' })">
+                                    İptal Et
+                                </button>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="sayfalama">
+                @Html.PagedListPager(Model, sayfa => Url.Action("siparis_gor_adm", new
+           {
+               sayfa = sayfa,
+               sipDurum = ViewBag.SeciliDurum,
+               zamanFiltre = ViewBag.SeciliZamanFiltre,
+               saticiId = ViewBag.SeciliSaticiId
+           }))
+            </div>
+        }
+    </div>

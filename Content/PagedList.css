@@ -1,0 +1,79 @@
+/*--PAGINATION kendi sayfama uyarlanmış hali--*/
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+
+    .pagination > li {
+        display: flex;
+    }
+
+        .pagination > li > a,
+        .pagination > li > span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 44px;
+            height: 44px;
+            padding: 0 .9rem;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4F4736;
+            background: #F7F3E8;
+            border: 2px solid #B7B29A;
+            border-radius: .75rem;
+            transition: background-color .2s, color .2s, border-color .2s, transform .15s;
+        }
+
+            /* Hover */
+
+            .pagination > li > a:hover,
+            .pagination > li > a:focus {
+                background: #5D4A6A;
+                color: #FFFDF8;
+                border-color: #5D4A6A;
+                transform: translateY(-2px);
+            }
+
+    /* Aktif Sayfa */
+
+    .pagination > .active > span,
+    .pagination > .active > a {
+        background: #5D4A6A;
+        border-color: #5D4A6A;
+        color: #FFFDF8;
+        cursor: default;
+    }
+
+    /* Disabled */
+
+    .pagination > .disabled > span,
+    .pagination > .disabled > a {
+        background: #ECE7D8;
+        color: #B4AE9C;
+        border-color: #D4CEBB;
+        cursor: not-allowed;
+    }
+
+        .pagination > .disabled > a:hover,
+        .pagination > .disabled > span:hover {
+            background: #ECE7D8;
+            color: #B4AE9C;
+            border-color: #D4CEBB;
+            transform: none;
+        }
+
+    /* İlk ve Son */
+
+    .pagination > li:first-child > a,
+    .pagination > li:first-child > span,
+    .pagination > li:last-child > a,
+    .pagination > li:last-child > span {
+        border-radius: .75rem;
+    }

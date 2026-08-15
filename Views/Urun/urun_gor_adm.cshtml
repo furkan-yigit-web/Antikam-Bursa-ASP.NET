@@ -1,0 +1,133 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Urun>
+@using PagedList;
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Satıcı Ürün Listesi";
+    Layout = "~/Views/Shared/_AdminPanel.cshtml";
+}
+
+
+@using (Html.BeginForm())
+{
+    @:  Satıcı: @Html.DropDownList("id", null, "Seçiniz", new { @class = "form-control", onchange = "this.form.submit()", style = "max-width:16rem" })
+}
+
+<table class="tablo">
+    <tr>
+        <th>
+            Ürün Görseli
+        </th>
+        <th>
+            Ürün
+        </th>
+        <th>
+            Cinsiyet
+        </th>
+        <th>
+            Renk
+        </th>
+        <th>
+            Fiyat
+        </th>
+        <th>
+            Açıklama
+        </th>
+        <th>
+            Stok
+        </th>
+        <th>
+            Dönem
+        </th>
+        <th>
+            Kategori
+        </th>
+        <th>
+            Materyal
+        </th>
+        <th>
+            Satıcı
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        var kapakResim = item.Resimler.FirstOrDefault(r => r.Kapakmi == true);
+        <tr>
+            @if (kapakResim != null)
+            {
+                <td>
+                    <img src="@kapakResim.ResimAdi" class="tablo_kapak" />
+                </td>
+            }
+            else
+            {
+                <td>
+                    <img src="~/Content/images/urun_resimleri/no_image.jpg" class="tablo_kapak" />
+                </td>
+            }
+            <td>
+                @Html.DisplayFor(modelItem => item.UrunAdi)
+            </td>
+            @switch (item.U_Cinsiyet)
+            {
+                case 0:
+                    <td>Unisex/Belirtilmedi</td>
+                    break;
+                case 1:
+                    <td>Kadın</td>
+                    break;
+                case 2:
+                    <td>Erkek</td>
+                    break;
+            }
+            <td>
+                @Html.DisplayFor(modelItem => item.U_Renk)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.U_Fiyat) TL
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.U_Aciklama)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.U_Stok) Adet
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Donem.DonemAdi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Kategori.KategoriAdi)
+            </td>
+            <td>
+                @if (item.MateryalId == null)
+                {
+                    @:-
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => item.Materyal.MateryalAdi)
+                }
+
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Satici.Satici_K_Adi)
+            </td>
+            <td>
+                @Html.ActionLink("Ürün Detay", "Details", "Urun", new { id = item.UrunId }, new { @class = "btn btn-teal" }) |
+                <a href="#" class="btn btn-red"
+                   onclick="confirmDelete('@Url.Action("Delete", new { id = item.UrunId })', '@item.UrunAdi', { 'Satıcı': '@item.Satici.Satici_K_Adi' }); return false;">
+                    Ürünü Sil
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
+@Html.PagedListPager(Model, sayfa => Url.Action("urun_gor_adm", new
+{
+    sayfa = sayfa,
+    id = ViewBag.SeciliSaticiId
+}))

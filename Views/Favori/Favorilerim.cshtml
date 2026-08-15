@@ -1,0 +1,71 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Favori>
+@using PagedList;
+@using PagedList.Mvc;
+
+@{ ViewBag.Title = "Favorilerim";
+    Layout = "~/Views/Shared/_KullaniciDashboard.cshtml"; }
+
+<div class="favoriler_sayfasi">
+
+    @if (!Model.Any())
+    {
+<div class="favoriler_bos">
+    <p>Henüz favori ürününüz yok.</p>
+    <a href="@Url.Action("alisveris", "Urun")" class="btn btn-purple">Alışverişe Başla</a>
+</div> }
+else
+{
+<div class="favoriler_grid">
+    @foreach (var favori in Model)
+    {
+        var kapakResim = favori.Urun.Resimler.FirstOrDefault(r => r.Kapakmi == true);
+
+<div class="urun_kart">
+    <button type="button" class="favori_kalp aktif" onclick="favoridenCikar(@favori.UrunId, this)" title="Favorilerden Çıkar">
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8B3A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-x-icon lucide-heart-x"><path d="m15.5 12.5 5 5" /><path d="m20.5 12.5-5 5" /><path d="M21.955 8.774a5.5 5.5 0 0 0-9.546-2.95.6.6 0 0 1-.818 0A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.508 5.332a2 2 0 0 0 2.57.352" /></svg>
+    </button>
+
+    @if (kapakResim != null)
+    {
+<img src="@kapakResim.ResimAdi" alt="@favori.Urun.UrunAdi" /> }
+else
+{
+<img src="~/Content/images/urun_resimleri/no_image.jpg" />}
+
+    <h4>@favori.Urun.UrunAdi</h4>
+    <p class="fiyat">@favori.Urun.U_Fiyat.ToString("N0") ₺</p>
+    <a href="@Url.Action("Details", "Urun", new { id = favori.UrunId, favoridenGeldim=true })" class="btn btn-purple-outline favori_detay_buton">Ürüne Git</a>
+</div>}
+</div>      }
+</div>
+<div class="sayfalama">
+    @Html.PagedListPager(Model, sayfa => Url.Action("Favorilerim", new { sayfa = sayfa }))
+</div>
+
+<script>
+    function favoridenCikar(urunId, buton) {
+    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+    const formData = new URLSearchParams();
+    formData.append("__RequestVerificationToken", token);
+    formData.append("id", urunId);
+
+    fetch('@Url.Action("FavoridenCikar", "Favori")', {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.basarili) {
+            buton.closest(".urun_kart").remove();
+            showToast(data.mesaj, "basari");
+        } else {
+            showToast(data.mesaj, "hata");
+        }
+    });
+}
+</script>

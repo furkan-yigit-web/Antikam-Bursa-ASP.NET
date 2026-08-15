@@ -1,0 +1,75 @@
+﻿@model Antikam_Bursa.Models.Kullanici
+@*Bu kullanıcı hesabı sayfası*@
+
+@{
+    ViewBag.Title = "Hesabım";
+    Layout = "~/Views/Shared/_KullaniciDashboard.cshtml";
+}
+<h2>Hesap Bilgileri</h2>
+<hr />
+<div style="margin-bottom: 1rem">
+    @Html.ActionLink("Bilgilerimi Güncelle", "Duzenle", new { id = Model.K_Id }, new { @class = "btn btn-gray" })
+</div>
+<table class="tablo">
+    <tr>
+        <th>
+            Kullanıcı Adı
+        </th>
+        <th>
+            Ad Soyad
+        </th>
+        <th>
+            Doğum Tarihi
+        </th>
+        <th>
+            Cinsiyet
+        </th>
+        <th>
+            Telefon
+        </th>
+        <th>
+            E-Posta
+        </th>
+        <th>
+            Şehir
+        </th>
+        <th>
+            Adres
+        </th>
+    </tr>
+    <tr>
+        <td>
+            @Html.DisplayFor(model => model.K_Adi)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.K_AdSoyad)
+        </td>
+        <td>
+            @Model.K_Dogtar.ToString("dd.MM.yyyy")
+        </td>
+        @switch (Model.K_Cinsiyet)
+        {
+            case 0:
+                <td>Belirtilmedi</td>
+                break;
+            case 1:
+                <td>Kadın</td>
+                break;
+            case 2:
+                <td>Erkek</td>
+                break;
+        }
+        <td>
+            @Html.DisplayFor(model => model.K_Tel)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.K_Email)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.Sehir.SehirAdi)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.K_Adres)
+        </td>
+    </tr>
+</table>

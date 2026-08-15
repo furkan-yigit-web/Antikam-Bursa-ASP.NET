@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Antikam_Bursa.Models.Urun>
+@using Antikam_Bursa.Models;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tum_kutular">
+    <div class="buyuk_kutu">
+        <a href="@Url.Action("alisveris","Urun")"><img src="~/Content/images/buyuk_ozenle.jpg" /></a>
+    </div>
+    <div class="kucuk_kutular">
+        <div class="kucuk_kutu">
+            <a href="@Url.Action("Donemler", "Home")"><img src="~/Content/images/kucuk_donemler.jpg" /></a>
+        </div>
+        <div class="kucuk_kutu">
+            <a href="@Url.Action("Bursa", "Home")"><img src="~/Content/images/kucuk_bursa.jpg" /></a>
+        </div>
+    </div>
+</div>
+<div class="alt_baslik">
+    Çok Sevilenler
+</div>
+<div class="urun_grid">
+    @foreach (var urun in Model)
+            {
+                var urunKapak = urun.Resimler.FirstOrDefault(x => x.Kapakmi == true);
+    <a href="@Url.Action("Details", "Urun", new {id=urun.UrunId })">
+        <div class="urun_kart">
+            @if (urunKapak != null)
+            {
+                <img src="@urunKapak.ResimAdi" />
+
+            }
+            else
+            {
+                <img src="~/Content/images/urun_resimleri/no_image.jpg" />
+            }
+            <h4>@urun.UrunAdi</h4>
+            <p class="fiyat">@urun.U_Fiyat.ToString("N0") TL</p>
+        </div>
+    </a>
+    }
+</div>

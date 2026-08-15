@@ -1,0 +1,100 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Kullanici>
+@using PagedList;
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Tüm Kullanıcılar";
+    Layout = "~/Views/Shared/_AdminPanel.cshtml";
+}
+ <div class="filtre_cubugu" style="margin-bottom: 1.5rem; width: auto; flex-direction: row; align-items: center;">
+     <div class="filtre_grup" style="border-bottom: none; padding-bottom: 0;">
+         <label>Kullanıcı adına göre ara</label>
+         @using (Html.BeginForm())
+         {
+             @Html.TextBox("arama", null, new { @class = "form-control", placeholder = "Kullanıcı adı" })
+         }
+     </div>
+ </div>
+<table class="tablo">
+    <tr>
+        <th>
+            Kullanıcı Adı
+        </th>
+        <th>
+            Ad Soyad
+        </th>
+        <th>
+            Doğum Tarihi
+        </th>
+        <th>
+            Adres
+        </th>
+        <th>
+            Telefon
+        </th>
+        <th>
+            Email
+        </th>
+        <th>
+            Cinsiyet
+        </th>
+        <th>
+            Şehir
+        </th>
+        <th>Kontroller</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.K_Adi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.K_AdSoyad)
+            </td>
+            <td>
+                @item.K_Dogtar.ToShortDateString()
+            </td>
+            <td>
+                @item.K_Adres
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.K_Tel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.K_Email)
+            </td>
+            @switch (item.K_Cinsiyet)
+            {
+                case 0:
+                    <td>Belirtilmedi</td>
+                    break;
+                case 1:
+                    <td>Kadın</td>
+                    break;
+                case 2:
+                    <td>Erkek</td>
+                    break;
+            }
+            <td>
+                @Html.DisplayFor(modelItem => item.Sehir.SehirAdi)
+            </td>
+            <td>
+                @Html.ActionLink("Sipariş Geçmişi", "sip_gecmis_gor", "Siparis", new { id = item.K_Id }, new { @class = "btn btn-gold" }) 
+                <button type="button" class="btn btn-red"
+                        onclick="confirmDelete(
+        '@Url.Action("Delete", "Kullanici", new { id = item.K_Id })',
+        '@HttpUtility.JavaScriptStringEncode(item.K_Adi)',
+        {'E-posta': '@HttpUtility.JavaScriptStringEncode(item.K_Email)'}
+    )">
+                    Kullanıcıyı Sil
+                </button>
+            </td>
+        </tr>
+    }
+
+</table>
+@Html.PagedListPager(Model, sayfa => Url.Action("kul_gor_adm", new
+{
+    sayfa = sayfa
+}))

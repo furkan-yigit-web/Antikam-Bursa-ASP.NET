@@ -1,0 +1,183 @@
+﻿@model Antikam_Bursa.Models.Urun
+
+@{ ViewBag.Title = Model.UrunAdi;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var kapakResim = Model.Resimler.FirstOrDefault(r => r.Kapakmi == true) ?? Model.Resimler.FirstOrDefault();
+    var digerResimler = Model.Resimler.Where(r => r != kapakResim).ToList(); }
+@{
+    if (Session["Admin"] != null)
+    {<a href="@Url.Action("urun_gor_adm", "Urun")" class="btn btn-gray" align="left">Geri Dön</a> }
+    else
+    {
+        if (ViewBag.FavoridenGeldim==true)
+        {<a href="@Url.Action("Favorilerim", "Favori")" class="btn btn-gray" align="left">Geri Dön</a> }
+        else
+        {<a href="@Url.Action("alisveris", "Urun")" class="btn btn-gray" align="left">Geri Dön</a>}
+    }
+}
+
+<div class="urun_detay">
+    <div class="urun_detay_sol">
+        <div class="urun_buyuk_resim">
+            @if (kapakResim != null)
+            {
+                <img id="anaResim" src="@kapakResim.ResimAdi" alt="@Model.UrunAdi" /> }
+            else
+            {
+        <img src="~/Content/images/urun_resimleri/no_image.jpg" />}
+        </div>
+
+        @if (digerResimler.Any())
+        {
+            <div class="urun_kucuk_resimler">
+                @if (kapakResim != null)
+                {
+                    <img src="@kapakResim.ResimAdi" class="kucuk_resim aktif" onclick="anaResimDegistir(this, '@kapakResim.ResimAdi')" />}
+                @foreach (var resim in digerResimler)
+                {
+                    <img src="@resim.ResimAdi" class="kucuk_resim" onclick="anaResimDegistir(this, '@resim.ResimAdi')" />}
+            </div>}
+    </div>
+
+    <div class="urun_detay_sag">
+        <h1 class="urun_baslik">@Model.UrunAdi</h1>
+
+        <div class="urun_meta">
+            <div class="urun_meta_grup">
+                <span class="urun_meta_etiket">Kategori</span>
+                <span class="urun_rozet">@Model.Kategori.KategoriAdi</span>
+            </div>
+            <div class="urun_meta_grup">
+                <span class="urun_meta_etiket">   Dönem</span>
+                <span class="urun_rozet">@Model.Donem.DonemAdi</span>
+            </div>
+            @if (Model.MateryalId != null)
+            {
+                <div class="urun_meta_grup">
+                    <span class="urun_meta_etiket">Materyal</span>
+                    <span class="urun_rozet">@Model.Materyal.MateryalAdi</span>
+                </div>}
+            <div class="urun_meta_grup">
+                <span class="urun_meta_etiket">Cinsiyet</span>
+                <span class="urun_rozet">
+                    @switch (Model.U_Cinsiyet)
+                    {
+                        case 0:
+                            @:Unisex/Belirtilmedi
+                            break;
+                        case 1:
+                            @:Kadın
+                            break;
+                        case 2:
+                            @:Erkek
+                            break;
+                    }
+                </span>
+            </div>
+        </div>
+
+        <div class="urun_fiyat">@Model.U_Fiyat.ToString("N0") ₺</div>
+
+        <div class="urun_stok @(Model.U_Stok > 0 ? "stok_var" : "stok_yok")">
+            @if (Model.U_Stok > 0)
+            {
+                <text>Stok: @Model.U_Stok adet</text> }
+            else
+            {
+                <text>Stokta yok</text>}
+        </div>
+
+        <p class="urun_aciklama">@Model.U_Aciklama</p>
+
+        <div class="urun_detay_tablo">
+            <div class="urun_detay_satir">
+                <span>Renk:</span>
+                <span>@Model.U_Renk</span>
+            </div>
+            <div class="urun_detay_satir">
+                <span>Satıcı:</span>
+                <span>@Model.Satici.Satici_K_Adi</span>
+            </div>
+        </div>
+
+        <div class="urun_aksiyonlar">
+            @if (Model.U_Stok == 0)
+            {
+                <button type="button" class="btn btn-green" disabled>Stokta Yok</button>
+            }
+            else
+            {
+                <a href="@Url.Action("SepeteEkle", "Sepet", new { id = Model.UrunId })" class="btn btn-green">Sepete Ekle</a>
+            }
+            @if (ViewBag.FavoriMi == true)
+            {
+        <button type="button"
+                class="favori_kalp"
+                onclick="favoridenCikar(@Model.UrunId, this)"
+                title="Favorilerden Çıkar">
+            <span style="color: #221C26;">Favoriden Çıkar</span>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="#8B3A3A"
+                 stroke="none">
+                <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+            </svg>
+        </button>
+            }
+            else
+            {
+        <a href="@Url.Action("FavoriEkle", "Favori", new { id = Model.UrunId })" class="favori_kalp">
+            <span style="color: #221C26;">Favorilere Ekle</span>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="#8B3A3A"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+            </svg>
+        </a>
+            }
+        </div>
+    </div>
+</div>
+<script>
+    function anaResimDegistir(el, src) {
+        document.getElementById("anaResim").src = src;
+        document.querySelectorAll(".kucuk_resim").forEach(img => img.classList.remove("aktif"));
+        el.classList.add("aktif");
+    }
+
+    function favoridenCikar(urunId, buton) {
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        const formData = new URLSearchParams();
+        formData.append("__RequestVerificationToken", token);
+        formData.append("id", urunId);
+
+        fetch('@Url.Action("FavoridenCikar", "Favori")', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.basarili) {
+                showToast(data.mesaj, "basari");
+
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            }
+            else {
+                showToast(data.mesaj, "hata");
+            }
+        })
+        .catch(error => {
+            showToast("Favoriden çıkarılamadı.", "hata");
+        });
+    }
+</script>

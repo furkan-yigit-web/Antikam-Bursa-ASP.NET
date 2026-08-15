@@ -1,0 +1,81 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Siparis>
+@using PagedList;
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Siparişlerim";
+    Layout = "~/Views/Shared/_KullaniciDashboard.cshtml";
+}
+
+<div class="siparis_sayfasi">
+
+    @if (!Model.Any())
+    {
+        <div class="siparis_bos">
+            <p>Henüz hiç siparişiniz yok.</p>
+            <a href="@Url.Action("alisveris", "Urun")" class="btn btn-purple">Alışverişe Başla</a>
+        </div>
+    }
+    else
+    {
+        <div class="siparis_listesi">
+            @foreach (var siparis in Model)
+            {
+                string durumClass;
+                switch (siparis.SipDurumu) //css için
+                {
+                    case "Onay Bekliyor": durumClass = "durum_onay_bekliyor"; break;
+                    case "Hazırlanıyor": durumClass = "durum_hazirlaniyor"; break;
+                    case "Kargoda": durumClass = "durum_kargoda"; break;
+                    case "Teslim Edildi": durumClass = "durum_teslim"; break;
+                    case "İptal Edildi": durumClass = "durum_iptal"; break;
+                    default: durumClass = "durum_bekliyor"; break;
+                }
+
+                var kapakResim = siparis.Urun.Resimler.FirstOrDefault(r => r.Kapakmi);
+                var satirToplam = siparis.Adet * siparis.Urun.U_Fiyat;
+
+                <div class="siparis_karti">
+                    <div class="siparis_ust">
+                        <div>
+                            <span class="siparis_no">Sipariş #@siparis.SipId</span>
+                            <span class="siparis_tarih">@siparis.SipTarih.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <span class="siparis_durum @durumClass">@siparis.SipDurumu</span>
+                    </div>
+
+                    <div class="siparis_urunler">
+                        <div class="siparis_urun_satir">
+                            <div class="siparis_urun_resim">
+                                @if (kapakResim != null)
+                                {
+                                    <img src="@Url.Content(kapakResim.ResimAdi)" alt="@siparis.Urun.UrunAdi" />
+                                }
+                                else
+                                {
+                                    <img src="~/Content/images/urun_resimleri/no_image.jpg" />
+                                }
+                            </div>
+                            <div class="siparis_urun_bilgi">
+                                <span class="siparis_urun_adi">@siparis.Urun.UrunAdi</span>
+                                <span class="siparis_urun_adet">@siparis.Adet adet × @siparis.Urun.U_Fiyat.ToString("N0") ₺</span>
+                                <span class="siparis_urun_satici">Satıcı: @siparis.Satici.Satici_K_Adi</span>
+                            </div>
+                            <div class="siparis_urun_toplam">
+                                @satirToplam.ToString("N0") ₺
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="siparis_alt">
+                        <span>Toplam</span>
+                        <span class="siparis_genel_toplam">@satirToplam.ToString("N0") ₺</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="sayfalama">
+            @Html.PagedListPager(Model, sayfa => Url.Action("siparislerim", new { sayfa = sayfa }))
+        </div>
+    }
+</div>

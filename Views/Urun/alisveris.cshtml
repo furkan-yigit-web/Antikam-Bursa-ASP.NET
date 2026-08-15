@@ -1,0 +1,125 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Urun>
+@using PagedList;
+@using PagedList.Mvc;
+@Styles.Render("~/Content/PagedList.css")
+@{
+    ViewBag.Title = "Ürünler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="tablo-baslik">
+    Ürünler
+    @if (ViewBag.aranan != null)
+    {
+        @:içinde  "@ViewBag.aranan"
+    }
+</h2>
+<div class="urun_liste_alani">
+    <div class="filtre_cubugu">
+        @using (Html.BeginForm())
+        {
+            <div class="filtre_grup">
+                <label>Satıcı</label>
+                @Html.DropDownList("SaticiId", null, "Tümü", new { @class = "filtre_dropdown" })
+            </div>
+            <div class="filtre_grup">
+                <label>Kategori</label>
+                @Html.DropDownList("KategoriId", null, "Tümü", new { @class = "filtre_dropdown" })
+            </div>
+            <div class="filtre_grup">
+                <label>Cinsiyet</label>
+                @Html.DropDownList("cinsiyet", null, "Tümü", new { @class = "filtre_dropdown" })
+            </div>
+            <div class="filtre_grup">
+                <label>Dönem</label>
+                <label class="checkbox_secenek">
+                    @Html.CheckBox("Donem1", (bool)ViewBag.Donem1) Antika
+                </label>
+
+                <label class="checkbox_secenek">
+                    @Html.CheckBox("Donem2", (bool)ViewBag.Donem2) Vintage
+                </label>
+
+                <label class="checkbox_secenek">
+                    @Html.CheckBox("Donem3", (bool)ViewBag.Donem3) Retro
+                </label>
+
+                <label class="checkbox_secenek">
+                    @Html.CheckBox("Donem4", (bool)ViewBag.Donem4) Modern
+                </label>
+            </div>
+            <div class="filtre_grup">
+                <label>Fiyata Göre Sırala</label>
+                <div class="filtre_radio_grup">
+                    @{
+                        string siralama = ViewBag.SeciliSiralama as string;
+                    }
+                    <label class="filtre_radio">
+                        @Html.RadioButton("SiralamaYonu", "artan", siralama == "artan")
+                        Artan
+                    </label>
+                    <label class="filtre_radio">
+                        @Html.RadioButton("SiralamaYonu", "azalan", siralama == "azalan")
+                        Azalan
+                    </label>
+                </div>
+            </div>
+
+            <div class="filtre_grup">
+                <label>Fiyat Aralığı</label>
+                <div class="filtre_aralik">
+                    @Html.TextBox("minFiy", (decimal?)ViewBag.SeciliminFiy, new { @class = "filtre_dropdown", placeholder = "Min", type = "Number" })
+                    <span class="filtre_aralik_ayrac">–</span>
+                    @Html.TextBox("maxFiy", (decimal?)ViewBag.SecilimaxFiy, new { @class = "filtre_dropdown", placeholder = "Max", type = "Number" })
+                </div>
+                @Html.ValidationMessage("Fiyat")
+            </div>
+            <div style="margin-top:0.5rem">
+                <button type="submit" class="btn btn-purple ">Filtrele</button>
+                <a href="@Url.Action("FiltreTemizle", "Urun")" class="btn btn-gray">Temizle</a>
+            </div>
+        }
+    </div>
+    @if (ViewBag.urunYok != null)
+    {
+        <div class="urun_yok">
+            @ViewBag.urunYok
+        </div>
+    }
+    <div class="urun_grid">
+        @foreach (var urun in Model)
+        {
+            var kapakResim = urun.Resimler.FirstOrDefault(r => r.Kapakmi == true);
+            <a href="@Url.Action("Details","Urun", new { id = urun.UrunId })">
+                <div class="urun_kart">
+                    @if (kapakResim != null)
+                    {
+                        <img src="@kapakResim.ResimAdi" />
+                    }
+                    else
+                    {
+                        <img src="~/Content/images/urun_resimleri/no_image.jpg" />
+                    }
+                    <h4>@urun.UrunAdi</h4>
+                    <p class="fiyat">@urun.U_Fiyat.ToString("N0") TL</p>
+                </div>
+            </a>
+        }
+    </div>
+</div>
+
+@Html.PagedListPager(Model, sayfa => Url.Action("alisveris", new
+{
+    sayfa = sayfa,
+    SaticiId = ViewBag.SeciliSaticiId,
+    KategoriId = ViewBag.SeciliKategoriId,
+    Donem1 = ViewBag.Donem1,
+    Donem2 = ViewBag.Donem2,
+    Donem3 = ViewBag.Donem3,
+    Donem4 = ViewBag.Donem4,
+    SiralamaYonu = ViewBag.SeciliSiralama,
+    minFiy = ViewBag.SeciliminFiy,
+    maxFiy = ViewBag.SecilimaxFiy,
+    arama = ViewBag.aranan,
+    cinsiyet = Session["Filtre_Cinsiyet"]
+}))

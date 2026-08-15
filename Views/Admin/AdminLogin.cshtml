@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "AdminLogin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="alt_baslik">Admin / Yönetim Paneli Girişi</h2>
+@using (Html.BeginForm())
+{
+    <div class="login_sayfasi">
+        <div class="login_kutu">
+            <h3 class="login_baslik">Giriş Yap</h3>
+
+            <div class="form-group-dikey">
+                @Html.TextBox("AdminGiris", null, new { @class = "form-control", @placeholder = "Admin kullanıcı adı" })
+            </div>
+
+            <div class="form-group-dikey">
+                @Html.Password("AdminSifre", null, new { @class = "form-control", @placeholder = "Şifre" })
+            </div>
+
+            <label style="color:darkred">@ViewBag.msj</label>
+
+            <button type="submit" class="btn btn-purple login_buton">Giriş Yap</button>
+            <p class="login_alt_yazi">Bunun yerine satıcı panelini mi aramıştınız? @Html.ActionLink("Satıcı Girişi", "login", "Satici")</p>
+        </div>
+    </div>
+}
+
+

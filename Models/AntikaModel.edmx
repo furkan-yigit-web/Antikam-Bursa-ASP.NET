@@ -1,0 +1,812 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="antikam_bursa_vtModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="AdminId" />
+          </Key>
+          <Property Name="AdminId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Admin_K_Adi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AdminSifre" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Donem">
+          <Key>
+            <PropertyRef Name="DonemId" />
+          </Key>
+          <Property Name="DonemId" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DonemAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Favori">
+          <Key>
+            <PropertyRef Name="FavoriId" />
+          </Key>
+          <Property Name="FavoriId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="K_Id" Type="int" Nullable="false" />
+          <Property Name="UrunId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kategori">
+          <Key>
+            <PropertyRef Name="KategoriId" />
+          </Key>
+          <Property Name="KategoriId" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KategoriAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kullanici">
+          <Key>
+            <PropertyRef Name="K_Id" />
+          </Key>
+          <Property Name="K_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="K_Adi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="K_Sifre" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="K_AdSoyad" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="K_Dogtar" Type="date" Nullable="false" />
+          <Property Name="K_SehirId" Type="tinyint" Nullable="false" />
+          <Property Name="K_Adres" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="K_Tel" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="K_Email" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="K_Cinsiyet" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Materyal">
+          <Key>
+            <PropertyRef Name="MateryalId" />
+          </Key>
+          <Property Name="MateryalId" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MateryalAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Resimler">
+          <Key>
+            <PropertyRef Name="ResimId" />
+          </Key>
+          <Property Name="ResimId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UrunId" Type="int" Nullable="false" />
+          <Property Name="ResimAdi" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="Kapakmi" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Satici">
+          <Key>
+            <PropertyRef Name="SaticiId" />
+          </Key>
+          <Property Name="SaticiId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Satici_K_Adi" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="SaticiTC" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="SaticiTel" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="SaticiEmail" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SaticiAdres" Type="nvarchar" MaxLength="300" />
+          <Property Name="SaticiSifre" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Sehir">
+          <Key>
+            <PropertyRef Name="SehirId" />
+          </Key>
+          <Property Name="SehirId" Type="tinyint" Nullable="false" />
+          <Property Name="SehirAdi" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Siparis">
+          <Key>
+            <PropertyRef Name="SipId" />
+          </Key>
+          <Property Name="SipId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KayitId" Type="int" Nullable="false" />
+          <Property Name="Adet" Type="smallint" Nullable="false" />
+          <Property Name="SipTarih" Type="smalldatetime" Nullable="false" />
+          <Property Name="K_Id" Type="int" Nullable="false" />
+          <Property Name="UrunId" Type="int" Nullable="false" />
+          <Property Name="SaticiId" Type="int" Nullable="false" />
+          <Property Name="SipDurumu" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Urun">
+          <Key>
+            <PropertyRef Name="UrunId" />
+          </Key>
+          <Property Name="UrunId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UrunAdi" Type="nvarchar" MaxLength="70" Nullable="false" />
+          <Property Name="DonemId" Type="tinyint" Nullable="false" />
+          <Property Name="KategoriId" Type="tinyint" Nullable="false" />
+          <Property Name="MateryalId" Type="tinyint" />
+          <Property Name="SaticiId" Type="int" Nullable="false" />
+          <Property Name="U_Cinsiyet" Type="tinyint" Nullable="false" />
+          <Property Name="U_Renk" Type="nvarchar" MaxLength="50" />
+          <Property Name="U_Fiyat" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="U_Aciklama" Type="nvarchar" MaxLength="300" />
+          <Property Name="U_Stok" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Favori_Kullanici">
+          <End Role="Kullanici" Type="Self.Kullanici" Multiplicity="1" />
+          <End Role="Favori" Type="Self.Favori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanici">
+              <PropertyRef Name="K_Id" />
+            </Principal>
+            <Dependent Role="Favori">
+              <PropertyRef Name="K_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Favori_Urun">
+          <End Role="Urun" Type="Self.Urun" Multiplicity="1" />
+          <End Role="Favori" Type="Self.Favori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Urun">
+              <PropertyRef Name="UrunId" />
+            </Principal>
+            <Dependent Role="Favori">
+              <PropertyRef Name="UrunId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kullanici_Sehir">
+          <End Role="Sehir" Type="Self.Sehir" Multiplicity="1" />
+          <End Role="Kullanici" Type="Self.Kullanici" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sehir">
+              <PropertyRef Name="SehirId" />
+            </Principal>
+            <Dependent Role="Kullanici">
+              <PropertyRef Name="K_SehirId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Resimler_Urun">
+          <End Role="Urun" Type="Self.Urun" Multiplicity="1" />
+          <End Role="Resimler" Type="Self.Resimler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Urun">
+              <PropertyRef Name="UrunId" />
+            </Principal>
+            <Dependent Role="Resimler">
+              <PropertyRef Name="UrunId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Siparis_Kullanici">
+          <End Role="Kullanici" Type="Self.Kullanici" Multiplicity="1" />
+          <End Role="Siparis" Type="Self.Siparis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanici">
+              <PropertyRef Name="K_Id" />
+            </Principal>
+            <Dependent Role="Siparis">
+              <PropertyRef Name="K_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Siparis_Satici">
+          <End Role="Satici" Type="Self.Satici" Multiplicity="1" />
+          <End Role="Siparis" Type="Self.Siparis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Satici">
+              <PropertyRef Name="SaticiId" />
+            </Principal>
+            <Dependent Role="Siparis">
+              <PropertyRef Name="SaticiId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Siparis_Urun">
+          <End Role="Urun" Type="Self.Urun" Multiplicity="1" />
+          <End Role="Siparis" Type="Self.Siparis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Urun">
+              <PropertyRef Name="UrunId" />
+            </Principal>
+            <Dependent Role="Siparis">
+              <PropertyRef Name="UrunId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Donem">
+          <End Role="Donem" Type="Self.Donem" Multiplicity="1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Donem">
+              <PropertyRef Name="DonemId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="DonemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Kategori">
+          <End Role="Kategori" Type="Self.Kategori" Multiplicity="1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kategori">
+              <PropertyRef Name="KategoriId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="KategoriId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Materyal">
+          <End Role="Materyal" Type="Self.Materyal" Multiplicity="0..1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Materyal">
+              <PropertyRef Name="MateryalId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="MateryalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Satici">
+          <End Role="Satici" Type="Self.Satici" Multiplicity="1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Satici">
+              <PropertyRef Name="SaticiId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="SaticiId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="antikam_bursa_vtModelStoreContainer">
+          <EntitySet Name="Admin" EntityType="Self.Admin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Donem" EntityType="Self.Donem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Favori" EntityType="Self.Favori" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kategori" EntityType="Self.Kategori" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kullanici" EntityType="Self.Kullanici" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Materyal" EntityType="Self.Materyal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Resimler" EntityType="Self.Resimler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Satici" EntityType="Self.Satici" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sehir" EntityType="Self.Sehir" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Siparis" EntityType="Self.Siparis" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Urun" EntityType="Self.Urun" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Favori_Kullanici" Association="Self.FK_Favori_Kullanici">
+            <End Role="Kullanici" EntitySet="Kullanici" />
+            <End Role="Favori" EntitySet="Favori" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Favori_Urun" Association="Self.FK_Favori_Urun">
+            <End Role="Urun" EntitySet="Urun" />
+            <End Role="Favori" EntitySet="Favori" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kullanici_Sehir" Association="Self.FK_Kullanici_Sehir">
+            <End Role="Sehir" EntitySet="Sehir" />
+            <End Role="Kullanici" EntitySet="Kullanici" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Resimler_Urun" Association="Self.FK_Resimler_Urun">
+            <End Role="Urun" EntitySet="Urun" />
+            <End Role="Resimler" EntitySet="Resimler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Siparis_Kullanici" Association="Self.FK_Siparis_Kullanici">
+            <End Role="Kullanici" EntitySet="Kullanici" />
+            <End Role="Siparis" EntitySet="Siparis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Siparis_Satici" Association="Self.FK_Siparis_Satici">
+            <End Role="Satici" EntitySet="Satici" />
+            <End Role="Siparis" EntitySet="Siparis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Siparis_Urun" Association="Self.FK_Siparis_Urun">
+            <End Role="Urun" EntitySet="Urun" />
+            <End Role="Siparis" EntitySet="Siparis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Donem" Association="Self.FK_Urun_Donem">
+            <End Role="Donem" EntitySet="Donem" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Kategori" Association="Self.FK_Urun_Kategori">
+            <End Role="Kategori" EntitySet="Kategori" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Materyal" Association="Self.FK_Urun_Materyal">
+            <End Role="Materyal" EntitySet="Materyal" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Satici" Association="Self.FK_Urun_Satici">
+            <End Role="Satici" EntitySet="Satici" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="antikam_bursa_vtModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="AdminId" />
+          </Key>
+          <Property Name="AdminId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Admin_K_Adi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AdminSifre" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Donem">
+          <Key>
+            <PropertyRef Name="DonemId" />
+          </Key>
+          <Property Name="DonemId" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DonemAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Urun_Donem" FromRole="Donem" ToRole="Urun" />
+        </EntityType>
+        <EntityType Name="Favori">
+          <Key>
+            <PropertyRef Name="FavoriId" />
+          </Key>
+          <Property Name="FavoriId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="K_Id" Type="Int32" Nullable="false" />
+          <Property Name="UrunId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Kullanici" Relationship="Self.FK_Favori_Kullanici" FromRole="Favori" ToRole="Kullanici" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Favori_Urun" FromRole="Favori" ToRole="Urun" />
+        </EntityType>
+        <EntityType Name="Kategori">
+          <Key>
+            <PropertyRef Name="KategoriId" />
+          </Key>
+          <Property Name="KategoriId" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KategoriAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Urun_Kategori" FromRole="Kategori" ToRole="Urun" />
+        </EntityType>
+        <EntityType Name="Kullanici">
+          <Key>
+            <PropertyRef Name="K_Id" />
+          </Key>
+          <Property Name="K_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="K_Adi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="K_Sifre" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="K_AdSoyad" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="K_Dogtar" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="K_SehirId" Type="Byte" Nullable="false" />
+          <Property Name="K_Adres" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="K_Tel" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="K_Email" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="K_Cinsiyet" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Favori" Relationship="Self.FK_Favori_Kullanici" FromRole="Kullanici" ToRole="Favori" />
+          <NavigationProperty Name="Sehir" Relationship="Self.FK_Kullanici_Sehir" FromRole="Kullanici" ToRole="Sehir" />
+          <NavigationProperty Name="Siparis" Relationship="Self.FK_Siparis_Kullanici" FromRole="Kullanici" ToRole="Siparis" />
+        </EntityType>
+        <EntityType Name="Materyal">
+          <Key>
+            <PropertyRef Name="MateryalId" />
+          </Key>
+          <Property Name="MateryalId" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MateryalAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Urun_Materyal" FromRole="Materyal" ToRole="Urun" />
+        </EntityType>
+        <EntityType Name="Resimler">
+          <Key>
+            <PropertyRef Name="ResimId" />
+          </Key>
+          <Property Name="ResimId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UrunId" Type="Int32" Nullable="false" />
+          <Property Name="ResimAdi" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Kapakmi" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Resimler_Urun" FromRole="Resimler" ToRole="Urun" />
+        </EntityType>
+        <EntityType Name="Satici">
+          <Key>
+            <PropertyRef Name="SaticiId" />
+          </Key>
+          <Property Name="SaticiId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Satici_K_Adi" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SaticiTC" Type="String" MaxLength="11" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SaticiTel" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SaticiEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SaticiAdres" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="SaticiSifre" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Urun_Satici" FromRole="Satici" ToRole="Urun" />
+          <NavigationProperty Name="Siparis" Relationship="antikam_bursa_vtModel.FK_Siparis_Satici" FromRole="Satici" ToRole="Siparis" />
+        </EntityType>
+        <EntityType Name="Sehir">
+          <Key>
+            <PropertyRef Name="SehirId" />
+          </Key>
+          <Property Name="SehirId" Type="Byte" Nullable="false" />
+          <Property Name="SehirAdi" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Kullanici" Relationship="Self.FK_Kullanici_Sehir" FromRole="Sehir" ToRole="Kullanici" />
+        </EntityType>
+        <EntityType Name="Siparis">
+          <Key>
+            <PropertyRef Name="SipId" />
+          </Key>
+          <Property Name="SipId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KayitId" Type="Int32" Nullable="false" />
+          <Property Name="Adet" Type="Int16" Nullable="false" />
+          <Property Name="SipTarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="K_Id" Type="Int32" Nullable="false" />
+          <Property Name="UrunId" Type="Int32" Nullable="false" />
+          <Property Name="SaticiId" Type="Int32" Nullable="false" />
+          <Property Name="SipDurumu" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Kullanici" Relationship="Self.FK_Siparis_Kullanici" FromRole="Siparis" ToRole="Kullanici" />
+          <NavigationProperty Name="Urun" Relationship="Self.FK_Siparis_Urun" FromRole="Siparis" ToRole="Urun" />
+          <NavigationProperty Name="Satici" Relationship="antikam_bursa_vtModel.FK_Siparis_Satici" FromRole="Siparis" ToRole="Satici" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Urun">
+          <Key>
+            <PropertyRef Name="UrunId" />
+          </Key>
+          <Property Name="UrunId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UrunAdi" Type="String" MaxLength="70" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DonemId" Type="Byte" Nullable="false" />
+          <Property Name="KategoriId" Type="Byte" Nullable="false" />
+          <Property Name="MateryalId" Type="Byte" />
+          <Property Name="SaticiId" Type="Int32" Nullable="false" />
+          <Property Name="U_Cinsiyet" Type="Byte" Nullable="false" />
+          <Property Name="U_Renk" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="U_Fiyat" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="U_Aciklama" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="U_Stok" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Donem" Relationship="Self.FK_Urun_Donem" FromRole="Urun" ToRole="Donem" />
+          <NavigationProperty Name="Favori" Relationship="Self.FK_Favori_Urun" FromRole="Urun" ToRole="Favori" />
+          <NavigationProperty Name="Kategori" Relationship="Self.FK_Urun_Kategori" FromRole="Urun" ToRole="Kategori" />
+          <NavigationProperty Name="Materyal" Relationship="Self.FK_Urun_Materyal" FromRole="Urun" ToRole="Materyal" />
+          <NavigationProperty Name="Resimler" Relationship="Self.FK_Resimler_Urun" FromRole="Urun" ToRole="Resimler" />
+          <NavigationProperty Name="Satici" Relationship="Self.FK_Urun_Satici" FromRole="Urun" ToRole="Satici" />
+          <NavigationProperty Name="Siparis" Relationship="Self.FK_Siparis_Urun" FromRole="Urun" ToRole="Siparis" />
+        </EntityType>
+        <Association Name="FK_Urun_Donem">
+          <End Role="Donem" Type="Self.Donem" Multiplicity="1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Donem">
+              <PropertyRef Name="DonemId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="DonemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Favori_Kullanici">
+          <End Role="Kullanici" Type="Self.Kullanici" Multiplicity="1" />
+          <End Role="Favori" Type="Self.Favori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanici">
+              <PropertyRef Name="K_Id" />
+            </Principal>
+            <Dependent Role="Favori">
+              <PropertyRef Name="K_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Favori_Urun">
+          <End Role="Urun" Type="Self.Urun" Multiplicity="1" />
+          <End Role="Favori" Type="Self.Favori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Urun">
+              <PropertyRef Name="UrunId" />
+            </Principal>
+            <Dependent Role="Favori">
+              <PropertyRef Name="UrunId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Kategori">
+          <End Role="Kategori" Type="Self.Kategori" Multiplicity="1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kategori">
+              <PropertyRef Name="KategoriId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="KategoriId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Kullanici_Sehir">
+          <End Role="Sehir" Type="Self.Sehir" Multiplicity="1" />
+          <End Role="Kullanici" Type="Self.Kullanici" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sehir">
+              <PropertyRef Name="SehirId" />
+            </Principal>
+            <Dependent Role="Kullanici">
+              <PropertyRef Name="K_SehirId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Siparis_Kullanici">
+          <End Role="Kullanici" Type="Self.Kullanici" Multiplicity="1" />
+          <End Role="Siparis" Type="Self.Siparis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanici">
+              <PropertyRef Name="K_Id" />
+            </Principal>
+            <Dependent Role="Siparis">
+              <PropertyRef Name="K_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Materyal">
+          <End Role="Materyal" Type="Self.Materyal" Multiplicity="0..1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Materyal">
+              <PropertyRef Name="MateryalId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="MateryalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Resimler_Urun">
+          <End Role="Urun" Type="Self.Urun" Multiplicity="1" />
+          <End Role="Resimler" Type="Self.Resimler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Urun">
+              <PropertyRef Name="UrunId" />
+            </Principal>
+            <Dependent Role="Resimler">
+              <PropertyRef Name="UrunId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Urun_Satici">
+          <End Role="Satici" Type="Self.Satici" Multiplicity="1" />
+          <End Role="Urun" Type="Self.Urun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Satici">
+              <PropertyRef Name="SaticiId" />
+            </Principal>
+            <Dependent Role="Urun">
+              <PropertyRef Name="SaticiId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Siparis_Urun">
+          <End Role="Urun" Type="Self.Urun" Multiplicity="1" />
+          <End Role="Siparis" Type="Self.Siparis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Urun">
+              <PropertyRef Name="UrunId" />
+            </Principal>
+            <Dependent Role="Siparis">
+              <PropertyRef Name="UrunId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="antikam_bursa_vtEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Admin" EntityType="Self.Admin" />
+          <EntitySet Name="Donem" EntityType="Self.Donem" />
+          <EntitySet Name="Favori" EntityType="Self.Favori" />
+          <EntitySet Name="Kategori" EntityType="Self.Kategori" />
+          <EntitySet Name="Kullanici" EntityType="Self.Kullanici" />
+          <EntitySet Name="Materyal" EntityType="Self.Materyal" />
+          <EntitySet Name="Resimler" EntityType="Self.Resimler" />
+          <EntitySet Name="Satici" EntityType="Self.Satici" />
+          <EntitySet Name="Sehir" EntityType="Self.Sehir" />
+          <EntitySet Name="Siparis" EntityType="Self.Siparis" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Urun" EntityType="Self.Urun" />
+          <AssociationSet Name="FK_Urun_Donem" Association="Self.FK_Urun_Donem">
+            <End Role="Donem" EntitySet="Donem" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Favori_Kullanici" Association="Self.FK_Favori_Kullanici">
+            <End Role="Kullanici" EntitySet="Kullanici" />
+            <End Role="Favori" EntitySet="Favori" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Favori_Urun" Association="Self.FK_Favori_Urun">
+            <End Role="Urun" EntitySet="Urun" />
+            <End Role="Favori" EntitySet="Favori" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Kategori" Association="Self.FK_Urun_Kategori">
+            <End Role="Kategori" EntitySet="Kategori" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Kullanici_Sehir" Association="Self.FK_Kullanici_Sehir">
+            <End Role="Sehir" EntitySet="Sehir" />
+            <End Role="Kullanici" EntitySet="Kullanici" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Siparis_Kullanici" Association="Self.FK_Siparis_Kullanici">
+            <End Role="Kullanici" EntitySet="Kullanici" />
+            <End Role="Siparis" EntitySet="Siparis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Materyal" Association="Self.FK_Urun_Materyal">
+            <End Role="Materyal" EntitySet="Materyal" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Resimler_Urun" Association="Self.FK_Resimler_Urun">
+            <End Role="Urun" EntitySet="Urun" />
+            <End Role="Resimler" EntitySet="Resimler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Urun_Satici" Association="Self.FK_Urun_Satici">
+            <End Role="Satici" EntitySet="Satici" />
+            <End Role="Urun" EntitySet="Urun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Siparis_Urun" Association="Self.FK_Siparis_Urun">
+            <End Role="Urun" EntitySet="Urun" />
+            <End Role="Siparis" EntitySet="Siparis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Siparis_Satici" Association="antikam_bursa_vtModel.FK_Siparis_Satici">
+            <End Role="Satici" EntitySet="Satici" />
+            <End Role="Siparis" EntitySet="Siparis" />
+          </AssociationSet>
+        </EntityContainer>
+        <Association Name="FK_Siparis_Satici">
+          <End Type="antikam_bursa_vtModel.Satici" Role="Satici" Multiplicity="1" />
+          <End Type="antikam_bursa_vtModel.Siparis" Role="Siparis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Satici">
+              <PropertyRef Name="SaticiId" />
+            </Principal>
+            <Dependent Role="Siparis">
+              <PropertyRef Name="SaticiId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="antikam_bursa_vtModelStoreContainer" CdmEntityContainer="antikam_bursa_vtEntities">
+          <EntitySetMapping Name="Admin">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Admin">
+              <MappingFragment StoreEntitySet="Admin">
+                <ScalarProperty Name="AdminId" ColumnName="AdminId" />
+                <ScalarProperty Name="Admin_K_Adi" ColumnName="Admin_K_Adi" />
+                <ScalarProperty Name="AdminSifre" ColumnName="AdminSifre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Donem">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Donem">
+              <MappingFragment StoreEntitySet="Donem">
+                <ScalarProperty Name="DonemId" ColumnName="DonemId" />
+                <ScalarProperty Name="DonemAdi" ColumnName="DonemAdi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Favori">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Favori">
+              <MappingFragment StoreEntitySet="Favori">
+                <ScalarProperty Name="FavoriId" ColumnName="FavoriId" />
+                <ScalarProperty Name="K_Id" ColumnName="K_Id" />
+                <ScalarProperty Name="UrunId" ColumnName="UrunId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kategori">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Kategori">
+              <MappingFragment StoreEntitySet="Kategori">
+                <ScalarProperty Name="KategoriId" ColumnName="KategoriId" />
+                <ScalarProperty Name="KategoriAdi" ColumnName="KategoriAdi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kullanici">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Kullanici">
+              <MappingFragment StoreEntitySet="Kullanici">
+                <ScalarProperty Name="K_Id" ColumnName="K_Id" />
+                <ScalarProperty Name="K_Adi" ColumnName="K_Adi" />
+                <ScalarProperty Name="K_Sifre" ColumnName="K_Sifre" />
+                <ScalarProperty Name="K_AdSoyad" ColumnName="K_AdSoyad" />
+                <ScalarProperty Name="K_Dogtar" ColumnName="K_Dogtar" />
+                <ScalarProperty Name="K_SehirId" ColumnName="K_SehirId" />
+                <ScalarProperty Name="K_Adres" ColumnName="K_Adres" />
+                <ScalarProperty Name="K_Tel" ColumnName="K_Tel" />
+                <ScalarProperty Name="K_Email" ColumnName="K_Email" />
+                <ScalarProperty Name="K_Cinsiyet" ColumnName="K_Cinsiyet" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Materyal">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Materyal">
+              <MappingFragment StoreEntitySet="Materyal">
+                <ScalarProperty Name="MateryalId" ColumnName="MateryalId" />
+                <ScalarProperty Name="MateryalAdi" ColumnName="MateryalAdi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Resimler">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Resimler">
+              <MappingFragment StoreEntitySet="Resimler">
+                <ScalarProperty Name="ResimId" ColumnName="ResimId" />
+                <ScalarProperty Name="UrunId" ColumnName="UrunId" />
+                <ScalarProperty Name="ResimAdi" ColumnName="ResimAdi" />
+                <ScalarProperty Name="Kapakmi" ColumnName="Kapakmi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Satici">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Satici">
+              <MappingFragment StoreEntitySet="Satici">
+                <ScalarProperty Name="SaticiId" ColumnName="SaticiId" />
+                <ScalarProperty Name="Satici_K_Adi" ColumnName="Satici_K_Adi" />
+                <ScalarProperty Name="SaticiTC" ColumnName="SaticiTC" />
+                <ScalarProperty Name="SaticiTel" ColumnName="SaticiTel" />
+                <ScalarProperty Name="SaticiEmail" ColumnName="SaticiEmail" />
+                <ScalarProperty Name="SaticiAdres" ColumnName="SaticiAdres" />
+                <ScalarProperty Name="SaticiSifre" ColumnName="SaticiSifre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sehir">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Sehir">
+              <MappingFragment StoreEntitySet="Sehir">
+                <ScalarProperty Name="SehirId" ColumnName="SehirId" />
+                <ScalarProperty Name="SehirAdi" ColumnName="SehirAdi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Siparis">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Siparis">
+              <MappingFragment StoreEntitySet="Siparis">
+                <ScalarProperty Name="SipId" ColumnName="SipId" />
+                <ScalarProperty Name="KayitId" ColumnName="KayitId" />
+                <ScalarProperty Name="Adet" ColumnName="Adet" />
+                <ScalarProperty Name="SipTarih" ColumnName="SipTarih" />
+                <ScalarProperty Name="K_Id" ColumnName="K_Id" />
+                <ScalarProperty Name="UrunId" ColumnName="UrunId" />
+                <ScalarProperty Name="SaticiId" ColumnName="SaticiId" />
+                <ScalarProperty Name="SipDurumu" ColumnName="SipDurumu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Urun">
+            <EntityTypeMapping TypeName="antikam_bursa_vtModel.Urun">
+              <MappingFragment StoreEntitySet="Urun">
+                <ScalarProperty Name="UrunId" ColumnName="UrunId" />
+                <ScalarProperty Name="UrunAdi" ColumnName="UrunAdi" />
+                <ScalarProperty Name="DonemId" ColumnName="DonemId" />
+                <ScalarProperty Name="KategoriId" ColumnName="KategoriId" />
+                <ScalarProperty Name="MateryalId" ColumnName="MateryalId" />
+                <ScalarProperty Name="SaticiId" ColumnName="SaticiId" />
+                <ScalarProperty Name="U_Cinsiyet" ColumnName="U_Cinsiyet" />
+                <ScalarProperty Name="U_Renk" ColumnName="U_Renk" />
+                <ScalarProperty Name="U_Fiyat" ColumnName="U_Fiyat" />
+                <ScalarProperty Name="U_Aciklama" ColumnName="U_Aciklama" />
+                <ScalarProperty Name="U_Stok" ColumnName="U_Stok" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,89 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Siparis>
+@using PagedList;
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Onay Bekleyen Siparişler";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<div class="siparis_sayfasi">
+
+    @if (!Model.Any())
+    {
+        <div class="siparis_bos">
+            <p>Onay bekleyen sipariş bulunmuyor.</p>
+        </div>
+    }
+    else
+    {
+        <div class="siparis_listesi">
+            @foreach (var siparis in Model)
+            {
+                var kapakResim = siparis.Urun.Resimler.FirstOrDefault(r => r.Kapakmi);
+                var satirToplam = siparis.Adet * siparis.Urun.U_Fiyat;
+
+                <div class="siparis_karti">
+                    <div class="siparis_ust">
+                        <div>
+                            <span class="siparis_no">Sipariş #@siparis.SipId</span>
+                            <span class="siparis_tarih">@siparis.SipTarih.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <span class="siparis_durum durum_onay_bekliyor">@siparis.SipDurumu</span>
+                    </div>
+
+                    <div class="siparis_urunler">
+                        <div class="siparis_urun_satir">
+                            <div class="siparis_urun_resim">
+                                @if (kapakResim != null)
+                                {
+                                    <img src="@Url.Content(kapakResim.ResimAdi)" alt="@siparis.Urun.UrunAdi" />
+                                }
+                                else
+                                {
+                            <img src="~/Content/images/urun_resimleri/no_image.jpg" />
+                                }
+                            </div>
+                            <div class="siparis_urun_bilgi">
+                                <span class="siparis_urun_adi">@siparis.Urun.UrunAdi</span>
+                                <span class="siparis_urun_adet">@siparis.Adet adet × @siparis.Urun.U_Fiyat.ToString("N0") ₺</span>
+                                <span class="siparis_urun_satici">Alıcı: @siparis.Kullanici.K_AdSoyad</span>
+                                <span class="siparis_urun_satici">Şehir: @siparis.Kullanici.Sehir.SehirAdi</span>
+                                <span class="siparis_urun_satici">Adres: @siparis.Kullanici.K_Adres</span>
+                            </div>
+                            <div class="siparis_urun_toplam">
+                                @satirToplam.ToString("N0") ₺
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="siparis_alt">
+                        <span>Toplam</span>
+                        <span class="siparis_genel_toplam">@satirToplam.ToString("N0") ₺</span>
+                    </div>
+
+                    <div class="siparis_onay_butonlari">
+                        @using (Html.BeginForm("DurumGuncelle", "Siparis", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="siparisId" value="@siparis.SipId" />
+                            <input type="hidden" name="yeniDurum" value="Hazırlanıyor" />
+                            <button type="submit" class="btn btn-green">Onayla</button>
+                        }
+
+                        @using (Html.BeginForm("DurumGuncelle", "Siparis", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="siparisId" value="@siparis.SipId" />
+                            <input type="hidden" name="yeniDurum" value="İptal Edildi" />
+                            <button type="submit" class="btn btn-red">Reddet</button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="sayfalama">
+            @Html.PagedListPager(Model, sayfa => Url.Action("siparis_kabul", new { sayfa = sayfa }))
+        </div>
+    }
+</div>

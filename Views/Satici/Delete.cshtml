@@ -1,0 +1,71 @@
+﻿@model Antikam_Bursa.Models.Satici
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Satici</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Satici_K_Adi)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Satici_K_Adi)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SaticiTC)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SaticiTC)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SaticiTel)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SaticiTel)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SaticiEmail)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SaticiEmail)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SaticiAdres)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SaticiAdres)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SaticiSifre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SaticiSifre)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

@@ -1,0 +1,45 @@
+﻿@model Antikam_Bursa.Models.Satici
+
+@{
+    ViewBag.Title = "Hesabım";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+<div style="margin-bottom: 1rem">
+    @Html.ActionLink("Bilgilerimi Güncelle", "Edit", new { id = Model.SaticiId }, new { @class = "btn btn-gray"})
+</div>
+<table class="tablo">
+    <tr>
+        <th>
+            Kullanıcı Adı
+        </th>
+        <th>
+            TC Kimlik No
+        </th>
+        <th>
+            Telefon     
+        </th>
+        <th>
+            E-Posta
+        </th>
+        <th>
+            Adres
+        </th>
+    </tr>
+    <tr>
+        <td>
+            @Html.DisplayFor(model => model.Satici_K_Adi)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.SaticiTC)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.SaticiTel)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.SaticiEmail)
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.SaticiAdres)
+        </td>
+    </tr>
+</table>

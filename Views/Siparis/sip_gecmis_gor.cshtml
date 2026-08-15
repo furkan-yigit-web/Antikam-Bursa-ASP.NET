@@ -1,0 +1,71 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Siparis>
+@using PagedList;
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Kullanıcı Sipariş Geçmişi";
+    Layout = "~/Views/Shared/_AdminPanel.cshtml";
+}
+
+<div class="sip_gecmis_sayfasi">
+    <div class="sip_gecmis_ust">
+        <div class="sip_gecmis_baslik">
+            <h4>@ViewBag.KulAdSoyad</h4>
+            <h5>@ViewBag.KulAd</h5>
+        </div>       
+
+        <div class="sip_gecmis_araclar">
+            @using (Html.BeginForm("sip_gecmis_gor", "Siparis", FormMethod.Get))
+            {
+                <input type="hidden" name="id" value="@ViewBag.KullaniciId" />
+                <select name="zamanFiltre" class="filtre_dropdown" onchange="this.form.submit()">
+                    <option value="">Tüm Zamanlar</option>
+                    <option value="1" selected="@(ViewBag.SeciliZamanFiltre == 1)">Son 30 Gün</option>
+                    <option value="2" selected="@(ViewBag.SeciliZamanFiltre == 2)">Son 3 Ay</option>
+                    <option value="3" selected="@(ViewBag.SeciliZamanFiltre == 3)">Son 1 Yıl</option>
+                </select>
+                }
+
+            <a href="@Url.Action("Admin_sipgecmis_rapor","Siparis", new { id = ViewBag.KullaniciId, zamanFiltre = ViewBag.SeciliZamanFiltre })" class="btn btn-gold" target="_blank">
+                PDF İndir
+            </a>
+        </div>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="sip_gecmis_bos">
+            <p>Bu kullanıcıya ait sipariş kaydı bulunamadı.</p>
+        </div> 
+    }
+    else
+    {
+        <table class="tablo">
+            <tr>
+                <th>Sipariş No</th>
+                <th>Tarih</th>
+                <th>Ürün</th>
+                <th>Adet</th>
+                <th>Tutar</th>
+                <th>Durum</th>
+            </tr>
+            @foreach (var siparis in Model)
+            {
+                <tr>
+                    <td>#@siparis.SipId</td>
+                    <td>@siparis.SipTarih.ToString("dd.MM.yyyy")</td>
+                    <td>@siparis.Urun.UrunAdi</td>
+                    <td>@siparis.Adet</td>
+                    <td>@((siparis.Adet * siparis.Urun.U_Fiyat).ToString("N0")) ₺</td>
+                    <td>@siparis.SipDurumu</td>
+                </tr>
+            }
+            
+        </table>
+    }
+        @Html.PagedListPager(Model, sayfa => Url.Action("sip_gecmis_gor", new
+        {
+        id = ViewBag.KullaniciId,
+        zamanFiltre = ViewBag.SeciliZamanFiltre,
+        sayfa = sayfa
+        }))
+    </div>
+

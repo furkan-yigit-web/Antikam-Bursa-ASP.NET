@@ -1,0 +1,62 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Satici>
+@using PagedList;
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Tüm Satıcılar";
+    Layout = "~/Views/Shared/_AdminPanel.cshtml";
+}
+
+<table class="tablo">
+    <tr>
+        <th>
+            Satıcı Kullanıcı Adı
+        </th>
+        <th>
+            Tc No
+        </th>
+        <th>
+            Telefon
+        </th>
+        <th>
+            Email
+        </th>
+        <th>
+            Adres
+        </th>
+        <th>Kontroller</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Satici_K_Adi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SaticiTC)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SaticiTel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SaticiEmail)
+            </td>
+            <td width="20%">
+                @Html.DisplayFor(modelItem => item.SaticiAdres)
+            </td>
+            <td>
+                @Html.ActionLink("Ürünler", "urun_gor_adm", "Urun", new { id = item.SaticiId }, new { @class = "btn btn-dark" }) 
+                @Html.ActionLink("Sipariş Geçmişi", "siparis_gor_adm", "Siparis", new { saticiId = item.SaticiId }, new { @class = "btn btn-teal" }) |
+                <button type="button" class="btn btn-red"
+                        onclick="confirmDelete('@Url.Action("Delete", "Satici", new { id = item.SaticiId })', '@HttpUtility.JavaScriptStringEncode(item.Satici_K_Adi)', {'E-posta': '@HttpUtility.JavaScriptStringEncode(item.SaticiEmail)'})">
+                    Sil
+                </button>
+            </td>
+        </tr>
+    }
+
+</table>
+@Html.PagedListPager(Model, sayfa => Url.Action("satici_gor_adm", new
+{
+    sayfa = sayfa
+}))

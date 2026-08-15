@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "Genel Bakış";
+    Layout = "~/Views/Shared/_AdminPanel.cshtml";
+}
+
+<div class="admin_dashboard">
+    <a href="@Url.Action("kul_gor_adm","Kullanici")">
+        <div class="admin_istatistik_kutu">
+            <div class="admin_ikon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                </svg>
+            </div>
+
+
+            <div class="admin_bilgi">
+                <span class="admin_baslik">
+                    Toplam Kullanıcı
+                </span>
+
+                <span class="admin_deger">
+                    @ViewBag.KullaniciSayisi
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <a href="@Url.Action("satici_gor_adm","Satici")">
+        <div class="admin_istatistik_kutu">
+            <div class="admin_ikon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8h16" />
+                    <path d="M6 4h12l2 4H4z" />
+                    <path d="M5 8v12h14V8" />
+                    <path d="M9 20v-5h6v5" />
+                </svg>
+            </div>
+
+            <div class="admin_bilgi">
+                <span class="admin_baslik">
+                    Toplam Satıcı
+                </span>
+
+                <span class="admin_deger">
+                    @ViewBag.SaticiSayisi
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <a href="@Url.Action("urun_gor_adm","Urun")">
+        <div class="admin_istatistik_kutu">
+            <div class="admin_ikon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 20 7l-8 4-8-4 8-4z" />
+                    <path d="M4 7v10l8 4 8-4V7" />
+                    <path d="M12 11v10" />
+                </svg>
+            </div>
+
+            <div class="admin_bilgi">
+                <span class="admin_baslik">
+                    Toplam Ürün
+                </span>
+
+                <span class="admin_deger">
+                    @ViewBag.UrunSayisi
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <a href="@Url.Action("siparis_gor_adm","Siparis")">
+        <div class="admin_istatistik_kutu">
+            <div class="admin_ikon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="20" r="1.5" />
+                    <circle cx="18" cy="20" r="1.5" />
+                    <path d="M3 4h2l2.2 10h10.8l2-7H7" />
+                </svg>
+            </div>
+
+            <div class="admin_bilgi">
+                <span class="admin_baslik">
+                    Son 30 Gün Sipariş
+                </span>
+
+                <span class="admin_deger">
+                    @ViewBag.SipSayisi
+                </span>
+            </div>
+        </div>
+    </a>
+</div>

@@ -1,0 +1,41 @@
+﻿@model Antikam_Bursa.Models.Kullanici
+@{
+    ViewBag.Title = "Şifremi Değiştir";
+    Layout = "~/Views/Shared/_KullaniciDashboard.cshtml";
+}
+
+@using (Html.BeginForm()) { 
+<div class="form-horizontal">
+    <h4>Şifremi Değiştir</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.Label("Eski Şifrenizi Girin", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.Password("eskiSifre", null, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.K_Sifre, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("Yeni Şifre", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.Password("yeniSifre", null, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.K_Sifre, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("Yeni Şifrenizi tekrar girin", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.Password("yeniSifreOnay", null, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.K_SifreOnay, "", new { @class = "text-danger" })
+        </div>
+    </div>
+     <label style="color:darkred">@ViewBag.hataMsj</label>
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Değiştir" class="btn btn-teal" />
+        </div>
+    </div>
+</div>
+ }

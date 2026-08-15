@@ -1,0 +1,65 @@
+﻿@model List<Antikam_Bursa.Models.SepetItem>
+
+@{
+    ViewBag.Title = "Sipariş Onayı";
+}
+<div class="onay_sayfasi">
+    <div class="onay_baslik">
+        <h2>Sipariş Onayı</h2>
+    </div>
+
+    <div class="onay_liste">
+        @foreach (var item in Model)
+        {
+            <div class="onay_satir">
+                <img src="@Url.Content(item.ResimYolu)" alt="@item.UrunAdi" />
+                <div class="onay_urun_bilgi">
+                    <h4>@item.UrunAdi</h4>
+                    <span class="onay_satici">Satıcı: @item.SaticiAdi</span>
+                </div>
+                <span class="onay_adet">@item.Adet adet</span>
+                <span class="onay_fiyat">@((item.BirimFiyat * item.Adet).ToString("N0")) ₺</span>
+            </div>
+        }
+    </div>
+
+    <div class="onay_ozet">
+        <span>Toplam</span>
+        <span class="onay_toplam_tutar">@Model.Sum(x => x.BirimFiyat * x.Adet).ToString("N0") ₺</span>
+    </div>
+
+    <div class="odeme_kutusu">
+        <h3>Ödeme Bilgileri</h3>
+
+        <div class="odeme_form">
+            <div class="odeme_grup">
+                <label>Kart Üzerindeki İsim</label>
+                <input type="text" class="odeme_input" value="AYŞE GÜL" readonly />
+            </div>
+
+            <div class="odeme_grup">
+                <label>Kart Numarası</label>
+                <input type="text" class="odeme_input" value="4532 •••• •••• 8842" readonly />
+            </div>
+
+            <div class="odeme_satir">
+                <div class="odeme_grup odeme_grup_kucuk">
+                    <label>Son Kullanma Tarihi</label>
+                    <input type="text" class="odeme_input" value="09/28" readonly />
+                </div>
+                <div class="odeme_grup odeme_grup_kucuk">
+                    <label>CVV</label>
+                    <input type="text" class="odeme_input" value="•••" readonly />
+                </div>
+            </div>
+        </div>
+
+        <p class="odeme_not">Bu bir demo ödeme ekranıdır, gerçek bir sipariş işlemi gerçekleşmeyecektir.</p>
+    </div>
+
+    @using (Html.BeginForm("SiparisOnay", "Siparis", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-green onay_buton">Siparişi Tamamla</button>
+    }
+</div>

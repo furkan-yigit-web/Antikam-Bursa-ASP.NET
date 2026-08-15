@@ -1,0 +1,103 @@
+﻿@model IPagedList<Antikam_Bursa.Models.Urun>
+@using PagedList;
+@using PagedList.Mvc;
+@Styles.Render("~/Content/PagedList.css")
+
+@{
+    ViewBag.Title = "Ürünlerim";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+<p>
+    @Html.ActionLink("Yeni Ürün", "Urun_kaydet", null, new { id = Session["Satici"] }, new { @class = "btn btn-gold" })
+</p>
+
+<table class="tablo">
+    <tr>
+        <th>
+            Ürün Görseli
+        </th>
+        <th>
+            Ürün
+        </th>
+        <th>
+            Cinsiyet
+        </th>
+        <th>
+            Fiyat
+        </th>
+        <th>
+            Açıklama
+        </th>
+        <th>
+            Stok
+        </th>
+        <th>
+            Dönem
+        </th>
+        <th>
+            Kategori
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        var kapakResim = item.Resimler.FirstOrDefault(r => r.Kapakmi == true);
+<tr>
+    @if (kapakResim != null)
+    {
+        <td>
+            <img src="@kapakResim.ResimAdi" class="tablo_kapak"/>
+        </td>
+    }
+    else
+    {
+        <td>
+            <img src="~/Content/images/urun_resimleri/no_image.jpg" class="tablo_kapak" />
+        </td>
+    }
+    <td>
+        @Html.DisplayFor(modelItem => item.UrunAdi)
+    </td>
+    @switch (item.U_Cinsiyet)
+    {
+        case 0:
+            <td>Unisex/Belirtilmedi</td>
+            break;
+        case 1:
+            <td>Kadın</td>
+            break;
+        case 2:
+            <td>Erkek</td>
+            break;
+    }
+    <td>
+        @Html.DisplayFor(modelItem => item.U_Fiyat) TL
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.U_Aciklama)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.U_Stok) Adet
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Donem.DonemAdi)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Kategori.KategoriAdi)
+    </td>
+    <td>
+        @Html.ActionLink("Ürünü Güncelle", "Urun_guncelle", "Urun", new { id = item.UrunId }, new { @class = "btn btn-teal" })
+        <a href="#" class="btn btn-red"
+           onclick="confirmDelete('@Url.Action("Delete", new { id = item.UrunId })', '@item.UrunAdi', { 'Satıcı': '@item.Satici.Satici_K_Adi' }); return false;">
+            Ürünü Sil
+        </a>
+    </td>
+</tr>
+    }
+
+</table>
+@Html.PagedListPager(Model, sayfa => Url.Action("Urunlerim", new
+{
+    sayfa = sayfa
+}))
